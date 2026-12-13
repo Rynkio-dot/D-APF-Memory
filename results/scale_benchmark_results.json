@@ -1,0 +1,124 @@
+{
+  "version": "D-APF-Memory V0.1.0",
+  "config": {
+    "scales": [
+      10000,
+      25000,
+      50000,
+      100000
+    ],
+    "queries_per_scale": 200,
+    "warmup_queries": 15,
+    "avg_degree": 10,
+    "vec_dim": 64,
+    "max_subgraph": 320,
+    "storage": "disk-backed SQLite WAL",
+    "target_p99_ms": 50.0
+  },
+  "results": [
+    {
+      "n_nodes": 10000,
+      "directed_synapses": 98616,
+      "db_size_mb": 9.83,
+      "build_sec": 0.59,
+      "cold_first_ms": 13.396,
+      "mean_ms": 3.368,
+      "p50_ms": 3.222,
+      "p95_ms": 4.55,
+      "p99_ms": 4.939,
+      "max_ms": 6.272,
+      "avg_subgraph_size": 320.0,
+      "stage_mean_ms": {
+        "seed": 0.152,
+        "expand": 1.708,
+        "potential": 1.15,
+        "roll": 0.168,
+        "writeback": 0.19
+      },
+      "bruteforce_cosine_ref": {
+        "trials": 10,
+        "mean_ms": 27.57,
+        "p99_ms": 30.23
+      },
+      "pass_p99_lt_50ms": true
+    },
+    {
+      "n_nodes": 25000,
+      "directed_synapses": 248564,
+      "db_size_mb": 24.49,
+      "build_sec": 2.01,
+      "cold_first_ms": 4.212,
+      "mean_ms": 3.573,
+      "p50_ms": 3.429,
+      "p95_ms": 5.026,
+      "p99_ms": 5.427,
+      "max_ms": 5.587,
+      "avg_subgraph_size": 320.0,
+      "stage_mean_ms": {
+        "seed": 0.198,
+        "expand": 1.771,
+        "potential": 1.289,
+        "roll": 0.193,
+        "writeback": 0.123
+      },
+      "bruteforce_cosine_ref": {
+        "trials": 10,
+        "mean_ms": 72.64,
+        "p99_ms": 81.13
+      },
+      "pass_p99_lt_50ms": true
+    },
+    {
+      "n_nodes": 50000,
+      "directed_synapses": 498604,
+      "db_size_mb": 49.64,
+      "build_sec": 3.34,
+      "cold_first_ms": 4.462,
+      "mean_ms": 3.463,
+      "p50_ms": 3.231,
+      "p95_ms": 5.275,
+      "p99_ms": 6.249,
+      "max_ms": 7.199,
+      "avg_subgraph_size": 320.0,
+      "stage_mean_ms": {
+        "seed": 0.192,
+        "expand": 1.825,
+        "potential": 1.193,
+        "roll": 0.176,
+        "writeback": 0.078
+      },
+      "bruteforce_cosine_ref": {
+        "trials": 10,
+        "mean_ms": 137.15,
+        "p99_ms": 152.43
+      },
+      "pass_p99_lt_50ms": true
+    },
+    {
+      "n_nodes": 100000,
+      "directed_synapses": 998530,
+      "db_size_mb": 100.87,
+      "build_sec": 6.51,
+      "cold_first_ms": 4.991,
+      "mean_ms": 4.173,
+      "p50_ms": 3.465,
+      "p95_ms": 7.338,
+      "p99_ms": 8.14,
+      "max_ms": 8.967,
+      "avg_subgraph_size": 320.0,
+      "stage_mean_ms": {
+        "seed": 0.238,
+        "expand": 2.227,
+        "potential": 1.405,
+        "roll": 0.202,
+        "writeback": 0.101
+      },
+      "bruteforce_cosine_ref": {
+        "trials": 5,
+        "mean_ms": 412.23,
+        "p99_ms": 469.17
+      },
+      "pass_p99_lt_50ms": true
+    }
+  ]
+}

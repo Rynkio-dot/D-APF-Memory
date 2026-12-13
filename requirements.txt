@@ -1,0 +1,6 @@
+# Online retrieval runtime (toy/, src/run_*.py, src/bench_scale.py) requires Python 3.10+ stdlib ONLY.
+# The packages below are ONLY needed for offline dataset download and BGE embedding/reranker precomputation.
+torch>=2.1.0
+transformers>=4.40.0
+huggingface-hub>=0.23.0
+safetensors>=0.4.0

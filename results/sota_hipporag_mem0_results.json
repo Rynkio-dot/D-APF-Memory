@@ -1,0 +1,191 @@
+{
+  "version": "D-APF-Memory V2.1.0 · HippoRAG-PPR & Mem0-Style Baselines",
+  "elapsed_sec": 301.12,
+  "locomo": {
+    "overall": {
+      "hipporag1_ppr": {
+        "recall@3": 0.3214,
+        "full_ev@3": 0.268,
+        "recall@5": 0.4258,
+        "full_ev@5": 0.366,
+        "recall@10": 0.543,
+        "full_ev@10": 0.468,
+        "mrr@10": 0.3577,
+        "ndcg@10": 0.3787
+      },
+      "hipporag2_ppr": {
+        "recall@3": 0.3924,
+        "full_ev@3": 0.326,
+        "recall@5": 0.4745,
+        "full_ev@5": 0.398,
+        "recall@10": 0.5865,
+        "full_ev@10": 0.498,
+        "mrr@10": 0.4128,
+        "ndcg@10": 0.4254
+      }
+    },
+    "cross_session": {
+      "hipporag1_ppr": {
+        "recall@3": 0.1651,
+        "full_ev@3": 0.0385,
+        "recall@5": 0.2386,
+        "full_ev@5": 0.0989,
+        "recall@10": 0.321,
+        "full_ev@10": 0.1429,
+        "mrr@10": 0.3022,
+        "ndcg@10": 0.2509
+      },
+      "hipporag2_ppr": {
+        "recall@3": 0.2227,
+        "full_ev@3": 0.0714,
+        "recall@5": 0.2904,
+        "full_ev@5": 0.1099,
+        "recall@10": 0.4094,
+        "full_ev@10": 0.2033,
+        "mrr@10": 0.3812,
+        "ndcg@10": 0.319
+      }
+    },
+    "hipporag2_mean_ms": 21.87
+  },
+  "musique": {
+    "official_20para": {
+      "overall": {
+        "hipporag1_ppr": {
+          "recall@3": 0.5683,
+          "full_ev@3": 0.23,
+          "recall@5": 0.7163,
+          "full_ev@5": 0.415,
+          "recall@10": 0.8921,
+          "full_ev@10": 0.735,
+          "mrr@10": 0.8618,
+          "ndcg@10": 0.7684
+        },
+        "hipporag2_ppr": {
+          "recall@3": 0.5625,
+          "full_ev@3": 0.21,
+          "recall@5": 0.6804,
+          "full_ev@5": 0.355,
+          "recall@10": 0.8742,
+          "full_ev@10": 0.695,
+          "mrr@10": 0.8835,
+          "ndcg@10": 0.7663
+        }
+      },
+      "hipporag2_mean_ms": 0.88
+    },
+    "pooled_3265": {
+      "overall": {
+        "hipporag1_ppr": {
+          "recall@3": 0.3362,
+          "full_ev@3": 0.045,
+          "recall@5": 0.4338,
+          "full_ev@5": 0.12,
+          "recall@10": 0.6038,
+          "full_ev@10": 0.265,
+          "mrr@10": 0.6921,
+          "ndcg@10": 0.5099
+        },
+        "hipporag2_ppr": {
+          "recall@3": 0.44,
+          "full_ev@3": 0.115,
+          "recall@5": 0.5417,
+          "full_ev@5": 0.21,
+          "recall@10": 0.6462,
+          "full_ev@10": 0.34,
+          "mrr@10": 0.7808,
+          "ndcg@10": 0.5861
+        }
+      },
+      "hipporag2_mean_ms": 323.76
+    }
+  },
+  "longmemeval": {
+    "knowledge_update": {
+      "hipporag2_ppr": {
+        "latest@1": 0.3718,
+        "latest@3": 0.9744,
+        "latest@5": 1.0,
+        "outdated_trap@1": 0.5,
+        "update_win": 0.4487,
+        "latest_mrr@10": 0.656
+      },
+      "mem0_unsup_prune": {
+        "latest@1": 0.7436,
+        "latest@3": 0.9231,
+        "latest@5": 0.9359,
+        "outdated_trap@1": 0.1282,
+        "update_win": 0.8077,
+        "latest_mrr@10": 0.8344
+      },
+      "mem0_oracle_prune": {
+        "latest@1": 0.6667,
+        "latest@3": 0.9872,
+        "latest@5": 1.0,
+        "outdated_trap@1": 0.2692,
+        "update_win": 0.7051,
+        "latest_mrr@10": 0.8252
+      }
+    },
+    "non_update_control": {
+      "hipporag2_ppr": {
+        "recall@1": 0.6154,
+        "recall@3": 0.9038,
+        "recall@5": 0.9573,
+        "mrr@10": 0.89
+      },
+      "mem0_unsup_prune": {
+        "recall@1": 0.5983,
+        "recall@3": 0.7244,
+        "recall@5": 0.7628,
+        "mrr@10": 0.841
+      },
+      "mem0_oracle_prune": {
+        "recall@1": 0.6282,
+        "recall@3": 0.8654,
+        "recall@5": 0.9145,
+        "mrr@10": 0.8887
+      }
+    },
+    "ctrl_early_half": {
+      "hipporag2_ppr": {
+        "recall@1": 0.625,
+        "recall@3": 0.9115,
+        "recall@5": 0.9792,
+        "mrr@10": 0.8932
+      },
+      "mem0_unsup_prune": {
+        "recall@1": 0.651,
+        "recall@3": 0.7865,
+        "recall@5": 0.7969,
+        "mrr@10": 0.9115
+      },
+      "mem0_oracle_prune": {
+        "recall@1": 0.6823,
+        "recall@3": 0.9323,
+        "recall@5": 0.9531,
+        "mrr@10": 0.9368
+      }
+    },
+    "ctrl_late_half": {
+      "hipporag2_ppr": {
+        "recall@1": 0.6087,
+        "recall@3": 0.8986,
+        "recall@5": 0.942,
+        "mrr@10": 0.8877
+      },
+      "mem0_unsup_prune": {
+        "recall@1": 0.5616,
+        "recall@3": 0.6812,
+        "recall@5": 0.7391,
+        "mrr@10": 0.7919
+      },
+      "mem0_oracle_prune": {
+        "recall@1": 0.5906,
+        "recall@3": 0.8188,
+        "recall@5": 0.8877,
+        "mrr@10": 0.8553
+      }
+    }
+  }
+}

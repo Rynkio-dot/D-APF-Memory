@@ -1,0 +1,75 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=20mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\title{\textbf{D-APF-Memory: Dynamic Artificial Potential Field Memory for Multi-Hop Associative Recall and Non-Destructive Conflict Resolution}}
+\author{Xin Zheng\\
+\small Independent Researcher $\cdot$ ORCID: \href{https://orcid.org/0009-0002-6723-7988}{0009-0002-6723-7988} $\cdot$ \texttt{rynkio.dot@gmail.com} $\cdot$ \href{https://github.com/Rynkio-dot}{github.com/Rynkio-dot}\\
+\small Preprint v1 $\cdot$ Code \& Data Artifact: D-APF-Memory V2.1.0 $\cdot$ DOI: \href{https://doi.org/10.5281/zenodo.25149544}{10.5281/zenodo.25149544}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Dense vector Retrieval-Augmented Generation (RAG) struggles with multi-hop associative chains whose bridge passages lack direct lexical overlap with the query, and frequently retrieves outdated facts when user knowledge evolves over time. Conversely, global graph-based retrievers such as Personalized PageRank suffer from hub dilution and linear $O(|E|)$ latency blowup at scale, while write-time LLM consolidation frameworks incur high API costs and irreversible deletion errors. We introduce \textbf{D-APF-Memory}, a single-file, pure-CPU associative memory architecture combining symbolic inverted indexing with \textbf{Dynamic Artificial Potential Fields (APF)} over a bounded local subgraph stored in disk-backed SQLite WAL. Across 856 strictly blind questions from LoCoMo (500 Qs), MuSiQue-dev (200 Qs across 20-paragraph and 3,265-paragraph pooled settings), and LongMemEval (78 knowledge-update + 78 non-update control Qs) using unified \texttt{BAAI/bge-small-en-v1.5} embeddings with zero test-set tuning, D-APF-Memory achieves +4.58\% R@5 on LoCoMo ($p<0.0005$), +11.50\% FullEv@5 (+51.1\% relative) on pooled MuSiQue, and 84.62\% vs.\ 47.44\% Latest@1 ($p<0.0005$) on LongMemEval knowledge updates with 0.0\% early-memory degradation (Early R@1 = 68.23\%), strictly Pareto-dominating 16 time-recency RAG baselines and write-time destructive pruning. On a disk-backed 100,000-node / 998,530-synapse SQLite WAL graph, pure-CPU latency stays at 2.79~ms mean / 3.54~ms P99 with 0~MB VRAM.
+\end{abstract}
+
+\section{Introduction}
+Long-term memory is essential for stateful edge agents under consumer hardware limits. Static dense vector Top-$K$ retrieval fails on multi-hop associative chains and evolving user facts, while global PageRank dilutes across hubs at scale and write-time LLM rewrites risk permanent memory loss. Drawing from Artificial Potential Fields (APF)~\cite{khatib1986} and hippocampal synaptic pruning, D-APF-Memory extracts a bounded local subgraph $|V_{\text{sub}}| \le 320$ from SQLite WAL and deforms an in-memory energy landscape $U(v,t)$.
+
+\section{Method: Dynamic Artificial Potential Field Memory}
+Let $s_{\text{vec}}(v,q)$ denote per-query 25th-percentile floor-normalized cosine similarity and $m(v,q) = 0.85\,s_{\text{vec}}(v,q) + 0.15\,s_{\text{kw}}(v,q)$. Only high-confidence anchors ($m(u) > \tau_a = 0.55$) radiate log-degree-damped sparse max-bridge pull:
+\begin{equation}
+\text{Pull}_1(v) = \max_{u \in N(v)} \left( w_{uv}\,\frac{\max(0,\,m(u)-\tau_a)}{1-\tau_a}\,\frac{1}{\log_2(2+\deg(v))} \right)
+\end{equation}
+\begin{equation}
+\text{Pull}_2(v) = \max\!\left(\text{Pull}_1(v),\; 0.70 \max_{u \in N(v)} \frac{w_{uv}\,\text{Pull}_1(u)}{\log_2(2+\deg(v))}\right)
+\end{equation}
+The five-term dynamic potential $U(v,t)$ on $V_{\text{sub}}$ is defined as:
+\begin{equation}
+U(v,t) = -\text{Attr}(v) - \text{Syn}(v) - \text{UpdateBoost}(v) + \text{Rep}(v) + \text{Warm}(v,t-1)
+\end{equation}
+where $\text{Attr}(v) = w_{\text{attr}}\,m(v,q)\,(0.85 + 0.15\,\text{sal}(v))$ ($w_{\text{attr}}=2.40 > w_{\text{syn}}=1.15$), $\text{Syn}(v)$ obeys Source-Floor monotonicity $\text{Attr}(v)+\text{Syn}(v)\le\max(\text{Attr}(v),\text{Attr}(u_{\text{src}})-0.15)$, off-topic repulsion is relieved by an ambiguity-gated Mountain Pass $\text{bridge\_relief}(v)=\min(0.92,\,2.6\,\text{PassPull}_2(v)\,g_{\text{amb}})$ over strong bridges ($w_{uv}\ge 0.65$), co-activated supersede edges $u\to v$ raise localized conflict mountains $\text{Rep}_{\text{conf}}(u)=1.65\,\text{conf}_{uv}$ with directed transfer $\text{UpdateBoost}(v)=0.65\,\text{conf}_{uv}\max(m_u,m_v)$, and cross-turn warmth is gated by semantic query continuity $g_{\text{cont}}$.
+
+\section{Empirical Highlights (856 Blind Questions + 100k Scale)}
+\begin{table}[h]
+\centering
+\small
+\caption{Summary across LoCoMo (500 Qs), MuSiQue Pooled 3,265 (200 Qs), and LongMemEval (78 KU + 78 Control).}
+\begin{tabular}{lccccc}
+\toprule
+Method & LoCoMo R@5 & MuSiQue-3265 Full@5 & KU Lat@1 & Early R@1 & 100k CPU P99 \\
+\midrule
+Pure BGE RAG & 0.4314 & 22.5\% & 47.4\% & 68.2\% & 236.7 ms (brute) \\
+Symmetric Static Diffusion & 0.4298 & 18.5\% & 51.3\% & --- & --- \\
+RAG + Linear Recency ($\beta=0.20$) & 0.2264 & --- & 73.1\% & 38.5\% & --- \\
+HippoRAG-2 (PPR) & 0.4745 & 21.0\% & 37.2\% & 62.5\% & $>10{,}000$ ms* \\
+Mem0-Style (Same Unsup Detector) & --- & --- & 74.4\% & 65.1\% (R@5 76.3\%) & --- \\
+BGE + Cross-Encoder (MiniLM-L6) & 0.5492 & 26.0\% & 56.4\% & 71.4\% & 336.6 ms (Top-20) \\
+\midrule
+\textbf{D-APF-Memory (Pure CPU)} & \textbf{0.4772} & \textbf{34.0\%} & \textbf{84.6\%} & \textbf{68.2\%} & \textbf{3.54 ms} \\
+\textbf{APF + Cross-Encoder (Synergy)} & \textbf{0.5698} & 27.5\% & 79.5\% & --- & 2.8+15.4 ms (GPU) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+(1) Single-turn 2-hop graph propagation saturates at 2.5\% FullEv@5 on 4-hop pooled MuSiQue queries; (2) Mountain Pass ties No-Pass on single-session LoCoMo \texttt{single\_hop}; (3) zero-LLM lexical update cues flag 22.1\% of turns (non-significant $-1.66\%$ MRR dip on non-update control, $p=0.342$), whereas an Oracle supersede edge confirms zero control regression (92.5\% R@5) and 87.2\% KU Latest@1.
+
+\section*{Acknowledgments}
+The conceptual motivation for dynamic associative memory landscapes originated during exploratory work on edge continuous cognitive architectures (\textbf{Project Elysia}). Software engineering, ablation scripting, and manuscript formatting received AI assistance (\textbf{Gemini}).
+
+\begin{thebibliography}{7}
+\bibitem{khatib1986} O.~Khatib. Real-time obstacle avoidance for manipulators and mobile robots. \emph{IJRR}, 5(1):90--98, 1986.
+\bibitem{locomo2024} A.~Maharana et~al. Evaluating very long-term conversational memory of LLM agents (LoCoMo). \emph{ACL}, 2024.
+\bibitem{musique2022} H.~Trivedi et~al. MuSiQue: Multihop questions via single-hop question composition. \emph{TACL}, 10:539--554, 2022.
+\bibitem{longmemeval2025} D.~Wu et~al. LongMemEval: Benchmarking chat assistants on long-term interactive memory. \emph{ICLR}, 2025.
+\bibitem{hipporag2024} B.~J.~Gutierrez et~al. HippoRAG: Neurobiologically inspired long-term memory for LLMs. \emph{NeurIPS}, 2024.
+\bibitem{mem02025} P.~Chhikara et~al. Mem0: Building production-ready AI agents with scalable long-term memory. \emph{arXiv:2504.19413}, 2025.
+\bibitem{bge2024} S.~Xiao et~al. C-Pack: Packed resources for general embeddings (BGE). \emph{SIGIR}, 2024.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.json -text
+*.f32 binary
+
+paper/

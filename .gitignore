@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local caches & temporary benchmark databases
+.cache/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.part
+
+# Local paper build tools & toy sandbox
+/tools/
+/toy/
+toy/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

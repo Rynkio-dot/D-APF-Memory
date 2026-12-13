@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use D-APF-Memory or its benchmark suite in your research, please cite it as below."
+title: "D-APF-Memory: Dynamic Artificial Potential Field Memory for Multi-Hop Associative Recall and Non-Destructive Conflict Resolution"
+version: "2.1.0"
+doi: "10.5281/zenodo.25149544"
+date-released: "2026-12-13"
+license: Apache-2.0
+url: "https://github.com/Rynkio-dot"
+repository-code: "https://github.com/Rynkio-dot/D-APF-Memory"
+authors:
+  - family-names: "Zheng"
+    given-names: "Xin"
+    alias: "Rynkio-dot"
+    orcid: "https://orcid.org/0009-0002-6723-7988"
+    email: "rynkio.dot@gmail.com"
+keywords:
+  - artificial potential field
+  - associative memory
+  - multi-hop retrieval
+  - knowledge update
+  - hippocampal memory
+  - sqlite
+  - retrieval-augmented generation
+abstract: >
+  D-APF-Memory is a single-file, pure-CPU associative memory retrieval architecture
+  combining symbolic inverted indexing, dynamic Artificial Potential Fields (APF),
+  anchor-gated sparse bridge propagation with Mountain Pass relief, and co-activated
+  non-destructive conflict repulsion mountains. Evaluated across 856 blind questions
+  from LoCoMo, MuSiQue, and LongMemEval, it achieves sub-4 ms P99 CPU latency at
+  100,000 nodes while significantly outperforming dense RAG, static graph diffusion,
+  and global Personalized PageRank on large-graph multi-hop and knowledge-update recall.
